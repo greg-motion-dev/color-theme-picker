@@ -15,20 +15,32 @@ function App() {
     ]);
   }
 
+  function handleDeleteColor(deleteColorEntry) {
+    return setColorEntries(
+      colorEntries.filter((colorEntry) => colorEntry.id !== deleteColorEntry),
+    );
+  }
+
   return (
     <>
       <h1 id="form-title">Color Theme Creator</h1>
       <ColorForm onAddColor={handleAddColor} />
-      {colorEntries.map((initialColor, index) => {
-        return (
-          <Color
-            key={initialColor.id}
-            hex={initialColor.hex}
-            role={initialColor.role}
-            contrastText={initialColor.contrastText}
-          />
-        );
-      })}
+      {colorEntries.length === 0 ? (
+        <p>No colors here, please select and add some colors!</p>
+      ) : (
+        colorEntries.map((initialColor, index) => {
+          return (
+            <Color
+              key={initialColor.id}
+              id={initialColor.id}
+              hex={initialColor.hex}
+              role={initialColor.role}
+              contrastText={initialColor.contrastText}
+              onDeleteColor={handleDeleteColor}
+            />
+          );
+        })
+      )}
     </>
   );
 }
