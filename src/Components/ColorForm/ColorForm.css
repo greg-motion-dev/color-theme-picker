@@ -1,0 +1,10 @@
+.color-form {
+  /* background-color: rgb(17, 130, 47); */
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.color-form label {
+  margin-top: 1rem;
+}
