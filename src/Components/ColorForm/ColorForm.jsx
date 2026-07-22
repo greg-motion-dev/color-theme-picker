@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ColorInput from "./ColorInput";
 import "./ColorForm.css";
 
 export default function ColorForm({ onAddColor }) {
@@ -13,16 +14,16 @@ export default function ColorForm({ onAddColor }) {
     onAddColor(data);
     console.log(data);
 
-    event.target.reset();
+    setInputText("");
+    setInputColorPrimary("#000000");
+    setInputColorContrast("#FFFFFF");
   }
-
-  // new entry needs to be added to the latest initialEntries via spread operator
-  // while color picker cursor moves, text in input moves.
 
   return (
     <form aria-labelledby="form-title" onSubmit={handleSubmit}>
       <fieldset className="color-form">
         <legend>Pick a Color</legend>
+
         <label htmlFor="role">Role</label>
         <input
           value={inputText}
@@ -35,36 +36,28 @@ export default function ColorForm({ onAddColor }) {
           aria-label="The design role this color fills (e.g. primary, secondary, background)"
         ></input>
 
-        <label htmlFor="hexcode">Hex</label>
-        <input
+        <ColorInput
           id="hexcode"
-          value={inputColorPrimary}
-          onChange={(e) => setInputColorPrimary(e.target.value)}
           name="hex"
-          type="text"
-          placeholder="Hexcode"
-          autoComplete="off"
-          aria-label="Visual color picker for the main color in hexcode format"
-        ></input>
-        <input
-          type="color"
+          label="Hexcode"
+          value={inputColorPrimary}
+          placeholder="#000000"
           onChange={(e) => setInputColorPrimary(e.target.value)}
-        ></input>
-        <label htmlFor="contrastText">Contrast Text</label>
-        <input
-          id="contrastText"
-          value={inputColorContrast}
-          onChange={(e) => setInputColorContrast(e.target.value)}
-          name="contrastText"
-          type="text"
-          placeholder="#FFFFFF"
           autoComplete="off"
-          aria-label="Visual color picker for the contrast text in hexcode format"
-        ></input>
-        <input
-          type="color"
+          ariaLabel="Visual color picker for the main color in hexcode format"
+        />
+
+        <ColorInput
+          id="contrastText"
+          name="contrastText"
+          label="Contrast Text"
+          value={inputColorContrast}
+          placeholder="#FFFFFF"
           onChange={(e) => setInputColorContrast(e.target.value)}
-        ></input>
+          autoComplete="off"
+          ariaLabel="Visual color picker for the contrast text in hexcode format"
+        />
+
         <button type="submit">add color</button>
       </fieldset>
     </form>
