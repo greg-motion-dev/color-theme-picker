@@ -1,12 +1,13 @@
 import { initialColors } from "./lib/colors";
-import { useState } from "react";
+import useLocalStorageState from "use-local-storage-state";
 import Color from "./Components/Color/Color";
 import ColorForm from "./Components/ColorForm/ColorForm.jsx";
 import "./App.css";
 
 function App() {
-  //1. Set Up state for new color entries.
-  const [colorEntries, setColorEntries] = useState(initialColors);
+  const [colorEntries, setColorEntries] = useLocalStorageState("color-card", {
+    defaultValue: initialColors,
+  });
 
   function handleAddColor(newColorEntry) {
     setColorEntries([
