@@ -1,5 +1,6 @@
 import { initialColors } from "../../lib/colors";
 import ColorForm from "../ColorForm/ColorForm";
+import CopyToClipboard from "../CopyToClipboard/CopyToClipboard";
 import "./Color.css";
 import { useState } from "react";
 
@@ -21,6 +22,7 @@ export default function Color({
       style={{ backgroundColor: `${hex}`, color: `${contrastText}` }}
     >
       <h2 className="color-card-headline">{hex}</h2>
+      <CopyToClipboard hex={hex} />
       <p className="color-card-role">{role}</p>
       <p>contrast:{contrastText}</p>
 
