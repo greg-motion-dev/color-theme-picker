@@ -1,3 +1,5 @@
+import { initialColors } from "../../lib/colors";
+import ColorForm from "../ColorForm/ColorForm";
 import "./Color.css";
 import { useState } from "react";
 
@@ -8,8 +10,10 @@ export default function Color({
   contrastText,
   onDeleteColor,
   colorEntry,
+  onUpdateColor,
 }) {
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
 
   return (
     <div
@@ -20,6 +24,7 @@ export default function Color({
       <p className="color-card-role">{role}</p>
       <p>contrast:{contrastText}</p>
 
+      {/* {Ternary for delete button } */}
       {showConfirmation ? (
         <>
           <span className="color-card-headline">really delete?</span>
@@ -37,6 +42,39 @@ export default function Color({
           onClick={() => setShowConfirmation(true)}
         >
           delete
+        </button>
+      )}
+
+      {/* {Ternary for edit button } */}
+
+      {isEditing ? (
+        <>
+          <ColorForm
+            role={role}
+            hex={hex}
+            contrastText={contrastText}
+            buttonText="update"
+            onAddColor={(newColorData) => {
+              onUpdateColor(id, newColorData);
+              setIsEditing(false);
+            }}
+          />
+
+          <button
+            type="button"
+            aria-label="cancel edit color button"
+            onClick={() => setIsEditing(false)}
+          >
+            cancel
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          aria-label="edit color button"
+          onClick={() => setIsEditing(true)}
+        >
+          edit
         </button>
       )}
     </div>
