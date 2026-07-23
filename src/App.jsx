@@ -21,6 +21,17 @@ function App() {
     );
   }
 
+  function handleUpdateColor(idToUpdate, newColorData) {
+    return setColorEntries(
+      colorEntries.map((colorEntry) => {
+        if (colorEntry.id === idToUpdate) {
+          return { id: idToUpdate, ...newColorData };
+        }
+        return colorEntry;
+      }),
+    );
+  }
+
   return (
     <>
       <h1 id="form-title">Color Theme Creator</h1>
@@ -37,6 +48,7 @@ function App() {
               role={initialColor.role}
               contrastText={initialColor.contrastText}
               onDeleteColor={handleDeleteColor}
+              onUpdateColor={handleUpdateColor}
             />
           );
         })

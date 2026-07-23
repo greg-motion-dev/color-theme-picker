@@ -2,10 +2,16 @@ import { useState } from "react";
 import ColorInput from "./ColorInput";
 import "./ColorForm.css";
 
-export default function ColorForm({ onAddColor }) {
-  const [inputText, setInputText] = useState("");
-  const [inputColorPrimary, setInputColorPrimary] = useState("#000000");
-  const [inputColorContrast, setInputColorContrast] = useState("#FFFFFF");
+export default function ColorForm({
+  onAddColor,
+  role = "Role of color",
+  hex = "#000000",
+  contrastText = "#FFFFFF",
+  buttonText = "add color",
+}) {
+  const [inputText, setInputText] = useState(role);
+  const [inputColorPrimary, setInputColorPrimary] = useState(hex);
+  const [inputColorContrast, setInputColorContrast] = useState(contrastText);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -58,7 +64,7 @@ export default function ColorForm({ onAddColor }) {
           ariaLabel="Visual color picker for the contrast text in hexcode format"
         />
 
-        <button type="submit">add color</button>
+        <button type="submit">{buttonText}</button>
       </fieldset>
     </form>
   );
