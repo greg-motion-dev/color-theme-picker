@@ -2,7 +2,7 @@ import { initialColors } from "../../lib/colors";
 import ColorForm from "../ColorForm/ColorForm";
 import CopyToClipboard from "../CopyToClipboard/CopyToClipboard";
 import "./Color.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Color({
   hex,
@@ -15,6 +15,25 @@ export default function Color({
 }) {
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isChecked, setIsChecked] = useState(null);
+
+  //contrast checker
+  async function fetchContrast(fcolor, bcolor) {
+    try {
+      const response = await fetch(
+        `https://webaim.org/resources/contrastchecker/?fcolor=${encodeURIComponent(fcolor)}&bcolor=${encodeURIComponent(bcolor)}&api=`,
+      );
+      const data = await response.json();
+      setIsChecked(data);
+    } catch (error) {
+      console.log(error);
+    }
+    return;
+  }
+
+  useEffect(() => {
+    fetchContrast(contrastText, hex);
+  }, [contrastText, hex]);
 
   return (
     <div
@@ -25,6 +44,19 @@ export default function Color({
       <CopyToClipboard hex={hex} />
       <p className="color-card-role">{role}</p>
       <p>contrast:{contrastText}</p>
+
+      {/* {Ternary for contrast check button } */}
+      {isChecked && (
+        <>
+          <p className="color-card-highlight">
+            Contrast Score: {isChecked.ratio}
+          </p>
+          <p>AA:{isChecked.AA}</p>
+          <p>AALarge:{isChecked.AALarge}</p>
+          <p>AAA: {isChecked.AAA}</p>
+          <p>AAALarge: {isChecked.AAALarge}</p>
+        </>
+      )}
 
       {/* {Ternary for delete button } */}
       {showConfirmation ? (
