@@ -3,6 +3,10 @@ import ColorForm from "../ColorForm/ColorForm";
 import CopyToClipboard from "../CopyToClipboard/CopyToClipboard";
 import "./Color.css";
 import { useState, useEffect } from "react";
+import DeleteIcon from "../../../assets/delete.svg?react";
+import EditIcon from "../../../assets/edit.svg?react";
+import ConfirmIcon from "../../../assets/confirm.svg?react";
+import CancelIcon from "../../../assets/cancel.svg?react";
 
 export default function Color({
   hex,
@@ -40,8 +44,73 @@ export default function Color({
       className="color-card"
       style={{ backgroundColor: `${hex}`, color: `${contrastText}` }}
     >
-      <h2 className="color-card-headline">{hex}</h2>
-      <CopyToClipboard hex={hex} />
+      {/* {Ternary for edit button } */}
+      <div className="container-buttons-color-card">
+        {isEditing ? (
+          <>
+            <ColorForm
+              role={role}
+              hex={hex}
+              contrastText={contrastText}
+              buttonText="update"
+              onAddColor={(newColorData) => {
+                onUpdateColor(id, newColorData);
+                setIsEditing(false);
+              }}
+            />
+
+            <button
+              className="button-color-card"
+              type="button"
+              aria-label="cancel edit color button"
+              onClick={() => setIsEditing(false)}
+            >
+              <CancelIcon className="svg" aria-hidden="true" />
+            </button>
+          </>
+        ) : (
+          <button
+            className="button-color-card"
+            type="button"
+            aria-label="edit color button"
+            onClick={() => setIsEditing(true)}
+          >
+            <EditIcon className="svg" aria-hidden="true" />
+          </button>
+        )}
+
+        {/* {Ternary for delete button } */}
+        {showConfirmation ? (
+          <>
+            <span className="color-card-headline">really delete?</span>
+            <button
+              className="button-color-card"
+              type="button"
+              onClick={() => setShowConfirmation(false)}
+            >
+              <CancelIcon className="svg" aria-hidden="true" />
+            </button>
+            <button
+              className="button-color-card"
+              type="button"
+              onClick={() => onDeleteColor(id)}
+            >
+              <DeleteIcon className="svg" aria-hidden="true" />
+            </button>
+          </>
+        ) : (
+          <button
+            className="button-color-card"
+            type="button"
+            aria-label="delete color button"
+            onClick={() => setShowConfirmation(true)}
+          >
+            <DeleteIcon className="svg" aria-hidden="true" />
+          </button>
+        )}
+
+        <CopyToClipboard hex={hex} />
+      </div>
       <p className="color-card-role">{role}</p>
       <p>contrast:{contrastText}</p>
 
@@ -51,66 +120,13 @@ export default function Color({
           <p className="color-card-highlight">
             Contrast Score: {isChecked.ratio}
           </p>
-          <p>AA:{isChecked.AA}</p>
+          {/* <p>AA:{isChecked.AA}</p>
           <p>AALarge:{isChecked.AALarge}</p>
           <p>AAA: {isChecked.AAA}</p>
-          <p>AAALarge: {isChecked.AAALarge}</p>
+          <p>AAALarge: {isChecked.AAALarge}</p> */}
         </>
       )}
-
-      {/* {Ternary for delete button } */}
-      {showConfirmation ? (
-        <>
-          <span className="color-card-headline">really delete?</span>
-          <button type="button" onClick={() => setShowConfirmation(false)}>
-            cancel
-          </button>
-          <button type="button" onClick={() => onDeleteColor(id)}>
-            delete
-          </button>
-        </>
-      ) : (
-        <button
-          type="button"
-          aria-label="delete color button"
-          onClick={() => setShowConfirmation(true)}
-        >
-          delete
-        </button>
-      )}
-
-      {/* {Ternary for edit button } */}
-
-      {isEditing ? (
-        <>
-          <ColorForm
-            role={role}
-            hex={hex}
-            contrastText={contrastText}
-            buttonText="update"
-            onAddColor={(newColorData) => {
-              onUpdateColor(id, newColorData);
-              setIsEditing(false);
-            }}
-          />
-
-          <button
-            type="button"
-            aria-label="cancel edit color button"
-            onClick={() => setIsEditing(false)}
-          >
-            cancel
-          </button>
-        </>
-      ) : (
-        <button
-          type="button"
-          aria-label="edit color button"
-          onClick={() => setIsEditing(true)}
-        >
-          edit
-        </button>
-      )}
+      <h2 className="color-card-headline">{hex}</h2>
     </div>
   );
 }

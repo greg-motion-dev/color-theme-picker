@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import CopyIcon from "../../../assets/copy.svg?react";
+import ConfirmIcon from "../../../assets/confirm.svg?react";
 
 export default function CopyToClipboard({ hex }) {
   const [copied, setCopied] = useState(false);
@@ -24,8 +26,17 @@ export default function CopyToClipboard({ hex }) {
 
   return (
     <>
-      <button onClick={() => clipboardAPI(hex)}>
-        {copied ? <span>color copied!</span> : <span>copy color</span>}
+      <button className="button-color-card" onClick={() => clipboardAPI(hex)}>
+        {copied ? (
+          <span>
+            {" "}
+            <ConfirmIcon className="svg" aria-hidden="true" />
+          </span>
+        ) : (
+          <span>
+            <CopyIcon className="svg" aria-hidden="true" />
+          </span>
+        )}
       </button>
     </>
   );
