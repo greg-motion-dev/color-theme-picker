@@ -1,4 +1,25 @@
 body {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  padding: 10px;
+  padding: 1.25rem;
+  max-width: 75rem;
+  margin: 0 auto;
+  background-color: #f8f9fa;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+h1#form-title {
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.0625rem;
+  border-bottom: 4px solid black;
+  padding-bottom: 0.625rem;
+  margin-bottom: 2rem;
+}
+
+.container-main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.25rem), 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
 }

@@ -37,23 +37,25 @@ function App() {
     <>
       <h1 id="form-title">Color Theme Creator</h1>
       <ColorForm onAddColor={handleAddColor} />
-      {colorEntries.length === 0 ? (
-        <p>No colors here, please select and add some colors!</p>
-      ) : (
-        colorEntries.map((initialColor, index) => {
-          return (
-            <Color
-              key={initialColor.id}
-              id={initialColor.id}
-              hex={initialColor.hex}
-              role={initialColor.role}
-              contrastText={initialColor.contrastText}
-              onDeleteColor={handleDeleteColor}
-              onUpdateColor={handleUpdateColor}
-            />
-          );
-        })
-      )}
+      <div className="container-main-grid">
+        {colorEntries.length === 0 ? (
+          <p>No colors here, please select and add some colors!</p>
+        ) : (
+          colorEntries.map((initialColor, index) => {
+            return (
+              <Color
+                key={initialColor.id}
+                id={initialColor.id}
+                hex={initialColor.hex}
+                role={initialColor.role}
+                contrastText={initialColor.contrastText}
+                onDeleteColor={handleDeleteColor}
+                onUpdateColor={handleUpdateColor}
+              />
+            );
+          })
+        )}
+      </div>
     </>
   );
 }

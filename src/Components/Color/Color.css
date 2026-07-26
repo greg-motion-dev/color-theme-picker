@@ -1,11 +1,220 @@
 .color-card {
-  margin: 0px 10px;
-  padding: 5px;
+  position: relative;
+  border-radius: 0;
+  border: none;
+  box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.15);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 20rem;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  z-index: 1;
 }
 
-.color-card-headline {
-  display: inline;
-  padding: 2px 6px;
-  background: black;
-  color: white;
+.color-card.is-editing {
+  z-index: 999;
+}
+
+.color-card:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.22);
+}
+
+.glass-panel {
+  backdrop-filter: blur(0.75rem);
+  -webkit-backdrop-filter: blur(0.75rem);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.theme-light-text .glass-panel {
+  background: rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.theme-dark-text .glass-panel {
+  background: rgba(0, 0, 0, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.pantone-hex {
+  margin: 0;
+  font-family: monospace;
+  font-size: 2.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.0625rem;
+}
+
+.pantone-role {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: capitalize;
+}
+
+.pantone-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.pantone-metrics p {
+  margin: 0;
+}
+
+/* BUTTON CONTAINER HOVER LOGIC */
+.container-buttons-color-card {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  z-index: 2;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.color-card:hover .container-buttons-color-card,
+.color-card:focus-within .container-buttons-color-card,
+.container-buttons-color-card.force-show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 48rem) {
+  .container-buttons-color-card {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* SVG SIZING */
+.svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+/* GLASSMORPHISM BUTTONS */
+.button-color-card {
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+  border-radius: 0;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* LIGHT THEME */
+.theme-light-text .button-color-card:not(.solid-icon-button) {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+.theme-light-text .button-color-card:not(.solid-icon-button):hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* DARK THEME */
+.theme-dark-text .button-color-card:not(.solid-icon-button) {
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  color: #000000;
+}
+.theme-dark-text .button-color-card:not(.solid-icon-button):hover {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  transform: scale(1.05);
+}
+
+.button-color-card.solid-icon-button {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+}
+.button-color-card.solid-icon-button:hover {
+  background: #e0e0e0;
+  transform: scale(1.05);
+}
+
+/* DELETE CONFIRMATION */
+.delete-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+  padding: 0.25rem;
+  border: none;
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.delete-text {
+  color: #000000;
+  font-weight: 900;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  padding: 0 0.5rem;
+}
+
+.confirm-delete {
+  background: #ff4a11 !important;
+  color: #ffffff !important;
+  border: none;
+}
+.confirm-delete:hover {
+  background: #d93d0d !important;
+}
+
+.edit-popout {
+  position: absolute;
+  top: -1.25rem;
+  left: -1.25rem;
+  right: -1.25rem;
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.2);
+  padding: 1.5rem;
+  z-index: 1000;
+  color: #000000;
+}
+
+.edit-popout-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 0.5rem;
+}
+
+.edit-popout-header h3 {
+  margin: 0;
+  font-size: 1.2rem;
 }
