@@ -30,11 +30,15 @@ export default function CopyToClipboard({ hex }) {
         {copied ? (
           <span>
             {" "}
-            <ConfirmIcon className="svg" aria-hidden="true" />
+            <ConfirmIcon
+              title="Copy Color"
+              className="svg"
+              aria-hidden="true"
+            />
           </span>
         ) : (
           <span>
-            <CopyIcon className="svg" aria-hidden="true" />
+            <CopyIcon title="Copy Color" className="svg" aria-hidden="true" />
           </span>
         )}
       </button>
